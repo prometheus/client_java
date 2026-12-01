@@ -11,7 +11,7 @@ protoc = "latest"
 
 # Linters
 actionlint = "latest"
-"aqua:grafana/flint" = "0.22.15"
+"aqua:grafana/flint" = "latest"
 "aqua:jonwiggins/xmloxide" = "latest"
 "aqua:owenlamont/ryl" = "latest"
 biome = "latest"
@@ -25,10 +25,9 @@ shellcheck = "latest"
 shfmt = "latest"
 taplo = "latest"
 typos = "latest"
-zizmor = "latest"
 
 [tools."npm:renovate"]
-version = "latest"
+version = "44.252.0"
 allow_builds = ["re2"]
 # @yarnpkg/libzip 3.2.2 is npm-signed and matches Yarn's release commit, but
 # was published without provenance; mise's no-downgrade policy otherwise rejects Renovate.
@@ -37,12 +36,12 @@ trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"]
 [env]
 FLINT_CONFIG_DIR = ".github/config"
 # renovate: datasource=github-releases depName=grafana/docker-otel-lgtm
-LGTM_VERSION = "0.40.0"
+LGTM_VERSION = "0.41.2"
 # Latest JMX Exporter release; used as the default ref for the compatibility job.
 # renovate: datasource=github-tags depName=prometheus/jmx_exporter versioning=semver-coerced
 DEFAULT_JMX_EXPORTER_VERSION = "1.7.0"
 # renovate: datasource=github-tags depName=micrometer-metrics/micrometer versioning=semver-coerced
-DEFAULT_MICROMETER_VERSION = "v1.17.2"
+DEFAULT_MICROMETER_VERSION = "v1.18.0"
 
 [tasks.ci]
 description = "CI Build"
