@@ -72,7 +72,7 @@ jobs:
           ref: ${{ inputs.tag }}
           persist-credentials: false
 
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           version: v2026.12.2
           sha256: dac16fb5eb713f043378f016d1c0b62119e19023e6a469e56504f0f10cb1bab5
