@@ -7,6 +7,9 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 
 class StatefulMetricTest {
@@ -92,6 +95,45 @@ class StatefulMetricTest {
     counter.inc();
     assertThat(counter.collect().getDataPoints()).hasSize(1);
     assertThat(counter.collect().getDataPoints().get(0).getValue()).isEqualTo(1.0);
+  }
+
+  @Test
+  void testClearNoLabelsConcurrently() throws Exception {
+    int threads = 4;
+    AtomicReference<Throwable> failure = new AtomicReference<>();
+    for (int round = 0; round < 1000; round++) {
+      Counter counter = Counter.builder().name("test").build();
+      CyclicBarrier barrier = new CyclicBarrier(threads);
+      Thread[] workers = new Thread[threads];
+      for (int t = 0; t < threads; t++) {
+        workers[t] =
+            new Thread(
+                () -> {
+                  try {
+                    barrier.await();
+                    for (int i = 0; i < 50; i++) {
+                      if (ThreadLocalRandom.current().nextInt(8) == 0) {
+                        counter.clear();
+                      } else {
+                        counter.inc();
+                      }
+                    }
+                  } catch (Throwable e) {
+                    failure.compareAndSet(null, e);
+                  }
+                });
+        workers[t].start();
+      }
+      for (Thread worker : workers) {
+        worker.join();
+      }
+      assertThat(failure.get()).isNull();
+
+      // inc() must not go to a data point that clear() already removed
+      double before = counter.collect().getDataPoints().get(0).getValue();
+      counter.inc();
+      assertThat(counter.collect().getDataPoints().get(0).getValue()).isEqualTo(before + 1);
+    }
   }
 
   @Test

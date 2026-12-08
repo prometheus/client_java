@@ -147,19 +147,30 @@ public abstract class StatefulMetric<D extends DataPoint, T extends D>
 
   /** Reset the metric (remove all data points). */
   public void clear() {
-    data.clear();
-    noLabels = null;
+    synchronized (this) {
+      data.clear();
+      noLabels = null;
+    }
   }
 
   protected abstract T newDataPoint();
 
   @SuppressWarnings("unchecked")
   protected T getNoLabels() {
-    if (noLabels == null) {
-      // Note that this will throw an IllegalArgumentException if labelNames is not empty.
-      noLabels = (T) labelValues();
+    T result = noLabels;
+    if (result == null) {
+      // Filling the cache and clear() must not interleave, otherwise a concurrent clear() could
+      // leave a data point cached that is no longer in data.
+      synchronized (this) {
+        result = noLabels;
+        if (result == null) {
+          // Note that this will throw an IllegalArgumentException if labelNames is not empty.
+          result = (T) labelValues();
+          noLabels = result;
+        }
+      }
     }
-    return noLabels;
+    return result;
   }
 
   /**
