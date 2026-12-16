@@ -15,6 +15,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.Test;
 
 @SuppressWarnings("deprecation")
@@ -1352,5 +1353,59 @@ class PrometheusRegistryTest {
     // After unregistering the counter, the gauge should succeed
     registry.unregister(counter);
     assertThatCode(() -> registry.register(gauge)).doesNotThrowAnyException();
+  }
+
+  @Test
+  void scrape_collectorReplacedDuringScrape_usesSnapshot() {
+    PrometheusRegistry registry = new PrometheusRegistry();
+    Collector original = () -> GaugeSnapshot.builder().name("replaced_gauge").build();
+    Collector replacement = () -> GaugeSnapshot.builder().name("replaced_gauge").build();
+    AtomicBoolean swapped = new AtomicBoolean();
+    Collector trigger =
+        () -> {
+          if (swapped.compareAndSet(false, true)) {
+            registry.unregister(original);
+            registry.register(replacement);
+          }
+          return GaugeSnapshot.builder().name("trigger_gauge").build();
+        };
+    registry.register(trigger);
+    registry.register(original);
+
+    // The replacement must not join the scrape that was already in progress, otherwise the
+    // same metric name would be scraped twice.
+    assertThat(registry.scrape())
+        .extracting(snapshot -> snapshot.getMetadata().getPrometheusName())
+        .containsExactlyInAnyOrder("trigger_gauge", "replaced_gauge");
+    assertThat(registry.scrape())
+        .extracting(snapshot -> snapshot.getMetadata().getPrometheusName())
+        .containsExactlyInAnyOrder("trigger_gauge", "replaced_gauge");
+  }
+
+  @Test
+  void scrape_multiCollectorReplacedDuringScrape_usesSnapshot() {
+    PrometheusRegistry registry = new PrometheusRegistry();
+    MultiCollector original =
+        () -> new MetricSnapshots(GaugeSnapshot.builder().name("replaced_gauge").build());
+    MultiCollector replacement =
+        () -> new MetricSnapshots(GaugeSnapshot.builder().name("replaced_gauge").build());
+    AtomicBoolean swapped = new AtomicBoolean();
+    MultiCollector trigger =
+        () -> {
+          if (swapped.compareAndSet(false, true)) {
+            registry.unregister(original);
+            registry.register(replacement);
+          }
+          return new MetricSnapshots(GaugeSnapshot.builder().name("trigger_gauge").build());
+        };
+    registry.register(trigger);
+    registry.register(original);
+
+    assertThat(registry.scrape())
+        .extracting(snapshot -> snapshot.getMetadata().getPrometheusName())
+        .containsExactlyInAnyOrder("trigger_gauge", "replaced_gauge");
+    assertThat(registry.scrape())
+        .extracting(snapshot -> snapshot.getMetadata().getPrometheusName())
+        .containsExactlyInAnyOrder("trigger_gauge", "replaced_gauge");
   }
 }
