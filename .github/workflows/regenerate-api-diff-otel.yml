@@ -18,7 +18,7 @@ jobs:
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
-      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: v2026.12.2
           sha256: dac16fb5eb713f043378f016d1c0b62119e19023e6a469e56504f0f10cb1bab5
