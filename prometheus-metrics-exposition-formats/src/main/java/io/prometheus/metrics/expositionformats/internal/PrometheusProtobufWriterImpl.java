@@ -332,6 +332,9 @@ public class PrometheusProtobufWriterImpl implements ExpositionFormatWriter {
     if (metadata.getHelp() != null) {
       builder.setHelp(metadata.getHelp());
     }
+    if (metadata.getUnit() != null) {
+      builder.setUnit(metadata.getUnit().toString());
+    }
     builder.setType(type);
   }
 

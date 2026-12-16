@@ -556,7 +556,8 @@ class ExpositionFormatsTest {
             + "created_timestamp { seconds: 1672850285 } "
             + "} "
             + "timestamp_ms: 1672850585820 "
-            + "}";
+            + "} "
+            + "unit: \"seconds\"";
     // @formatter:on
 
     CounterSnapshot counter =
@@ -707,7 +708,8 @@ class ExpositionFormatsTest {
             + "label { name: \"device\" value: \"/dev/sda2\" } "
             + "gauge { value: 0.7 } "
             + "timestamp_ms: 1672850585820 "
-            + "}";
+            + "} "
+            + "unit: \"ratio\"";
     // @formatter:on
     GaugeSnapshot gauge =
         GaugeSnapshot.builder()
@@ -799,7 +801,8 @@ class ExpositionFormatsTest {
             + "gauge { "
             + "value: 23.0 "
             + "} "
-            + "}";
+            + "} "
+            + "unit: \"celsius\"";
     // @formatter:on
 
     GaugeSnapshot gauge =
@@ -1183,7 +1186,8 @@ class ExpositionFormatsTest {
             + "created_timestamp { seconds: 1672850285 } "
             + "} "
             + "timestamp_ms: 1672850585820 "
-            + "}";
+            + "} "
+            + "unit: \"seconds\"";
     // @formatter:on
     SummarySnapshot summary =
         SummarySnapshot.builder()
@@ -1258,7 +1262,8 @@ class ExpositionFormatsTest {
             + "sample_count: 3 "
             + "sample_sum: 1.2 "
             + "} "
-            + "}";
+            + "} "
+            + "unit: \"seconds\"";
     // @formatter:on
     SummarySnapshot summary =
         SummarySnapshot.builder()
@@ -1481,7 +1486,8 @@ class ExpositionFormatsTest {
             + "metric { "
             + "label { name: \"http_path\" value: \"/hello\" } "
             + "summary { sample_count: 1 sample_sum: 0.03 } "
-            + "}";
+            + "} "
+            + "unit: \"seconds\"";
     // @formatter:on
 
     SummarySnapshot summary =
@@ -1768,7 +1774,8 @@ class ExpositionFormatsTest {
             + "} "
             + "created_timestamp { seconds: 1672850285 } "
             + "} "
-            + "}";
+            + "} "
+            + "unit: \"bytes\"";
     // @formatter:on
     HistogramSnapshot histogram =
         HistogramSnapshot.builder()
@@ -2196,7 +2203,8 @@ class ExpositionFormatsTest {
             + "} "
             + "created_timestamp { seconds: 1672850285 } "
             + "} "
-            + "}";
+            + "} "
+            + "unit: \"bytes\"";
     // @formatter:on
     HistogramSnapshot gaugeHistogram =
         HistogramSnapshot.builder()
@@ -2390,7 +2398,8 @@ class ExpositionFormatsTest {
             + exemplarWithDotsProtoString
             + " } "
             + "} "
-            + "}";
+            + "} "
+            + "unit: \"seconds\"";
     // @formatter:on
 
     HistogramSnapshot histogram =
@@ -2664,7 +2673,8 @@ class ExpositionFormatsTest {
             + // index 47, count 1
             "created_timestamp { seconds: 1672850285 } "
             + "} "
-            + "}";
+            + "} "
+            + "unit: \"bytes\"";
     // @formatter:on
     HistogramSnapshot nativeHistogram =
         HistogramSnapshot.builder()
@@ -2818,7 +2828,8 @@ class ExpositionFormatsTest {
             + "positive_span { offset: 2 length: 1 } "
             + "positive_delta: 3 "
             + "} "
-            + "}";
+            + "} "
+            + "unit: \"seconds\"";
     // @formatter:on
 
     HistogramSnapshot histogram =
@@ -3101,7 +3112,8 @@ class ExpositionFormatsTest {
             + "label { name: \"env\" value: \"prod\" } "
             + "untyped { value: 0.7 } "
             + "timestamp_ms: 1672850585820 "
-            + "}";
+            + "} "
+            + "unit: \"bytes\"";
     // @formatter:on
     UnknownSnapshot unknown =
         UnknownSnapshot.builder()
@@ -3188,7 +3200,8 @@ class ExpositionFormatsTest {
             + "metric { "
             + "label { name: \"test_env\" value: \"7\" } "
             + "untyped { value: 0.7 } "
-            + "}";
+            + "} "
+            + "unit: \"bytes\"";
     // @formatter:on
     UnknownSnapshot unknown =
         UnknownSnapshot.builder()
