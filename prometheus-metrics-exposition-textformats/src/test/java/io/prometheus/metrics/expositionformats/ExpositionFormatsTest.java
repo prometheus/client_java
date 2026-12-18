@@ -3263,6 +3263,50 @@ class ExpositionFormatsTest {
     assertPrometheusText(prometheus, counter);
   }
 
+  @Test
+  void testLabelNameWithColonIsEscaped() throws IOException {
+    // Colons are valid in metric names but not in label names, so a legacy escaping scheme must
+    // escape them in label names.
+    CounterSnapshot counter =
+        CounterSnapshot.builder()
+            .name("test:requests")
+            .dataPoint(
+                CounterDataPointSnapshot.builder()
+                    .labels(Labels.of("app:instance", "x"))
+                    .value(1.0)
+                    .build())
+            .build();
+    assertPrometheusText(
+        """
+        # TYPE test:requests_total counter
+        test:requests_total{app_instance="x"} 1.0
+        """,
+        counter,
+        EscapingScheme.UNDERSCORE_ESCAPING);
+    assertPrometheusText(
+        """
+        # TYPE test:requests_total counter
+        test:requests_total{app__instance="x"} 1.0
+        """,
+        counter,
+        EscapingScheme.DOTS_ESCAPING);
+    assertOpenMetricsText(
+        """
+        # TYPE test:requests counter
+        test:requests_total{U__app_3a_instance="x"} 1.0
+        # EOF
+        """,
+        counter,
+        EscapingScheme.VALUE_ENCODING_ESCAPING);
+    assertPrometheusText(
+        """
+        # TYPE test:requests_total counter
+        test:requests_total{"app:instance"="x"} 1.0
+        """,
+        counter,
+        EscapingScheme.ALLOW_UTF8);
+  }
+
   @ParameterizedTest
   @CsvSource({
     "'application/vnd.google.protobuf;proto=io.prometheus.client.MetricFamily;encoding=delimited',"
