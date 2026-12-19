@@ -18,7 +18,7 @@ jobs:
       issues: write # release-please comments on/labels issues included in the release
       actions: write # required to trigger release.yml via `gh workflow run`
     steps:
-      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0
         id: release-please
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
