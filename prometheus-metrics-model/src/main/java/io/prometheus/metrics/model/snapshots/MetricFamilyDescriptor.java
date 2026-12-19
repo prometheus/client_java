@@ -134,7 +134,7 @@ public final class MetricFamilyDescriptor {
     }
 
     public T labelName(String labelName) {
-      this.labelNames.add(PrometheusNaming.prometheusName(labelName));
+      this.labelNames.add(PrometheusNaming.prometheusLabelName(labelName));
       return self();
     }
 

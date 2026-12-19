@@ -1,8 +1,10 @@
 package io.prometheus.metrics.model.snapshots;
 
+import static io.prometheus.metrics.model.snapshots.PrometheusNaming.escapeLabelName;
 import static io.prometheus.metrics.model.snapshots.PrometheusNaming.escapeName;
 import static io.prometheus.metrics.model.snapshots.PrometheusNaming.isValidLabelName;
 import static io.prometheus.metrics.model.snapshots.PrometheusNaming.normalizeMetricName;
+import static io.prometheus.metrics.model.snapshots.PrometheusNaming.prometheusLabelName;
 import static io.prometheus.metrics.model.snapshots.PrometheusNaming.prometheusName;
 import static io.prometheus.metrics.model.snapshots.PrometheusNaming.sanitizeLabelName;
 import static io.prometheus.metrics.model.snapshots.PrometheusNaming.sanitizeMetricName;
@@ -239,5 +241,38 @@ class PrometheusNamingTest {
         Arguments.of("http.status:sum", EscapingScheme.UNDERSCORE_ESCAPING, "http_status:sum"),
         Arguments.of(
             "http.status:sum", EscapingScheme.VALUE_ENCODING_ESCAPING, "U__http_2e_status:sum"));
+  }
+
+  @ParameterizedTest
+  @MethodSource("escapeLabelNameTestCases")
+  void testEscapeLabelName(String input, EscapingScheme escapingScheme, String expected) {
+    assertThat(escapeLabelName(input, escapingScheme)).isEqualTo(expected);
+  }
+
+  static Stream<Arguments> escapeLabelNameTestCases() {
+    return Stream.of(
+        Arguments.of("", EscapingScheme.UNDERSCORE_ESCAPING, ""),
+        Arguments.of("no_escaping", EscapingScheme.UNDERSCORE_ESCAPING, "no_escaping"),
+        Arguments.of("no_escaping", EscapingScheme.VALUE_ENCODING_ESCAPING, "no_escaping"),
+        Arguments.of("no_escaping", EscapingScheme.DOTS_ESCAPING, "no__escaping"),
+        // Colons are valid in metric names, but not in label names.
+        Arguments.of("app:instance", EscapingScheme.UNDERSCORE_ESCAPING, "app_instance"),
+        Arguments.of("app:instance", EscapingScheme.DOTS_ESCAPING, "app__instance"),
+        Arguments.of("app:instance", EscapingScheme.VALUE_ENCODING_ESCAPING, "U__app_3a_instance"),
+        Arguments.of("app:instance", EscapingScheme.ALLOW_UTF8, "app:instance"),
+        Arguments.of("http.status:code", EscapingScheme.UNDERSCORE_ESCAPING, "http_status_code"),
+        Arguments.of(
+            "http.status:code",
+            EscapingScheme.VALUE_ENCODING_ESCAPING,
+            "U__http_2e_status_3a_code"));
+  }
+
+  @Test
+  void testPrometheusLabelName() {
+    assertThat(prometheusLabelName("app:instance")).isEqualTo("app_instance");
+    assertThat(prometheusLabelName("my.label")).isEqualTo("my_label");
+    assertThat(prometheusLabelName("my_label")).isEqualTo("my_label");
+    // Metric names keep their colons.
+    assertThat(prometheusName("app:instance")).isEqualTo("app:instance");
   }
 }
