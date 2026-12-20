@@ -1353,4 +1353,68 @@ class PrometheusRegistryTest {
     registry.unregister(counter);
     assertThatCode(() -> registry.register(gauge)).doesNotThrowAnyException();
   }
+
+  @Test
+  void scrape_collectorReplacedDuringScrape_isNotVisitedInSameScrape() {
+    PrometheusRegistry registry = new PrometheusRegistry();
+    boolean[] replacementCollected = {false};
+    Collector replacement =
+        () -> {
+          replacementCollected[0] = true;
+          return CounterSnapshot.builder().name("counter_a").build();
+        };
+    Collector original =
+        new Collector() {
+          @Override
+          public MetricSnapshot collect() {
+            registry.unregister(this);
+            registry.register(replacement);
+            return CounterSnapshot.builder().name("counter_a").build();
+          }
+
+          @Override
+          public String getPrometheusName() {
+            return "counter_a";
+          }
+        };
+    registry.register(original);
+
+    assertThat(registry.scrape().size()).isEqualTo(1);
+    assertThat(replacementCollected[0]).isFalse();
+
+    registry.scrape();
+    assertThat(replacementCollected[0]).isTrue();
+  }
+
+  @Test
+  void scrape_multiCollectorReplacedDuringScrape_isNotVisitedInSameScrape() {
+    PrometheusRegistry registry = new PrometheusRegistry();
+    boolean[] replacementCollected = {false};
+    MultiCollector replacement =
+        () -> {
+          replacementCollected[0] = true;
+          return new MetricSnapshots(CounterSnapshot.builder().name("counter_a").build());
+        };
+    MultiCollector original =
+        new MultiCollector() {
+          @Override
+          public MetricSnapshots collect() {
+            registry.unregister(this);
+            registry.register(replacement);
+            return new MetricSnapshots(CounterSnapshot.builder().name("counter_a").build());
+          }
+
+          @Override
+          public List<String> getPrometheusNames() {
+            return asList("counter_a");
+          }
+        };
+    registry.register(original);
+
+    assertThat(registry.scrape().size()).isEqualTo(1);
+    assertThat(replacementCollected[0]).isFalse();
+
+    registry.scrape();
+    assertThat(replacementCollected[0]).isTrue();
+  }
 }
