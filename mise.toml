@@ -119,11 +119,11 @@ BASELINE_OVERRIDE="${API_DIFF_BASELINE_VERSION:+-Dapi.diff.baseline.version=${AP
 description = "Run all lints"
 depends = ["lint:bom"]
 raw_args = true
-run = "flint run"
+run = ".mise/lib/flint.sh run"
 
 [tasks."lint:fix"]
 description = "Auto-fix lint issues"
-run = "flint run --fix"
+run = ".mise/lib/flint.sh run --fix"
 
 [tasks.acceptance-test]
 description = "Run OATs acceptance tests"
