@@ -1,16 +1,15 @@
 package io.prometheus.metrics.expositionformats;
 
 import static io.prometheus.metrics.expositionformats.TextFormatUtil.writeDouble;
-import static io.prometheus.metrics.expositionformats.TextFormatUtil.writeEscapedString;
 import static io.prometheus.metrics.expositionformats.TextFormatUtil.writeLabels;
 import static io.prometheus.metrics.expositionformats.TextFormatUtil.writeLong;
 import static io.prometheus.metrics.expositionformats.TextFormatUtil.writeName;
 import static io.prometheus.metrics.expositionformats.TextFormatUtil.writePrometheusTimestamp;
+import static io.prometheus.metrics.expositionformats.TextFormatUtil.writeStateSetNameAndLabels;
 import static io.prometheus.metrics.model.snapshots.SnapshotEscaper.escapeMetricSnapshot;
 import static io.prometheus.metrics.model.snapshots.SnapshotEscaper.getExpositionBaseMetadataName;
 import static io.prometheus.metrics.model.snapshots.SnapshotEscaper.getLegacyGaugeName;
 import static io.prometheus.metrics.model.snapshots.SnapshotEscaper.getMetadataName;
-import static io.prometheus.metrics.model.snapshots.SnapshotEscaper.getSnapshotLabelName;
 
 import io.prometheus.metrics.annotations.StableApi;
 import io.prometheus.metrics.config.EscapingScheme;
@@ -360,26 +359,18 @@ public class PrometheusTextFormatWriter implements ExpositionFormatWriter {
     MetricMetadata metadata = snapshot.getMetadata();
     writeMetadata(writer, null, "gauge", metadata, scheme);
     String name = getMetadataName(metadata, scheme);
+    boolean nameValidLegacyMetric = PrometheusNaming.isValidLegacyMetricName(name);
+    boolean nameValidLegacyLabel = PrometheusNaming.isValidLegacyLabelName(name);
     for (StateSetSnapshot.StateSetDataPointSnapshot data : snapshot.getDataPoints()) {
       for (int i = 0; i < data.size(); i++) {
-        writer.write(name);
-        writer.write('{');
-        for (int j = 0; j < data.getLabels().size(); j++) {
-          if (j > 0) {
-            writer.write(",");
-          }
-          writer.write(getSnapshotLabelName(data.getLabels(), j, scheme));
-          writer.write("=\"");
-          writeEscapedString(writer, data.getLabels().getValue(j));
-          writer.write("\"");
-        }
-        if (!data.getLabels().isEmpty()) {
-          writer.write(",");
-        }
-        writer.write(name);
-        writer.write("=\"");
-        writeEscapedString(writer, data.getName(i));
-        writer.write("\"} ");
+        writeStateSetNameAndLabels(
+            writer,
+            name,
+            data.getLabels(),
+            data.getName(i),
+            scheme,
+            nameValidLegacyMetric,
+            nameValidLegacyLabel);
         if (data.isTrue(i)) {
           writer.write("1");
         } else {
