@@ -97,50 +97,50 @@ url_api = "https://api.github.com/repos/grafana/flint/releases/assets/685577805"
 provenance = "github-attestations"
 
 [[tools."aqua:grafana/gcx"]]
-version = "v1.11.0"
+version = "v1.12.0"
 backend = "aqua:grafana/gcx"
 specifiers = ["latest"]
 
 [tools."aqua:grafana/gcx"."platforms.linux-arm64"]
-checksum = "sha256:f4a4692225a9308f7270ec61c090f4dc7afbac7da4411299760613de50ed2df4"
-url = "https://github.com/grafana/gcx/releases/download/v1.11.0/gcx_1.11.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/880710661"
+checksum = "sha256:a405c1c1d5a0fdd98b3bca1102a72970636c7fbacab32e48e9a517b571dc2dcb"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874753"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.linux-arm64-musl"]
-checksum = "sha256:f4a4692225a9308f7270ec61c090f4dc7afbac7da4411299760613de50ed2df4"
-url = "https://github.com/grafana/gcx/releases/download/v1.11.0/gcx_1.11.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/880710661"
+checksum = "sha256:a405c1c1d5a0fdd98b3bca1102a72970636c7fbacab32e48e9a517b571dc2dcb"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874753"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.linux-x64"]
-checksum = "sha256:f089aa5409685aa2de6492dd5b723e5a5e8f5dddf884bfe83595662cf5927781"
-url = "https://github.com/grafana/gcx/releases/download/v1.11.0/gcx_1.11.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/880710673"
+checksum = "sha256:dd994919ddfb39d784ff24dcda21c003e94760a70576992e7574a47582eb340c"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874566"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.linux-x64-musl"]
-checksum = "sha256:f089aa5409685aa2de6492dd5b723e5a5e8f5dddf884bfe83595662cf5927781"
-url = "https://github.com/grafana/gcx/releases/download/v1.11.0/gcx_1.11.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/880710673"
+checksum = "sha256:dd994919ddfb39d784ff24dcda21c003e94760a70576992e7574a47582eb340c"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874566"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.macos-arm64"]
-checksum = "sha256:7758ec7cd0653c1f11dc4a75fef8869da7e88a84fd4d41052f4d828e51c67efa"
-url = "https://github.com/grafana/gcx/releases/download/v1.11.0/gcx_1.11.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/880710663"
+checksum = "sha256:abaa22dde8fb95a0950cf8a4c74f1b58ee7e5d00c5c91c8fcabe866b65a029a5"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874564"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.macos-x64"]
-checksum = "sha256:0a846f7219b1a4cb6c512e4c78e55b553cbb77f722e26242300d34b6c12f4173"
-url = "https://github.com/grafana/gcx/releases/download/v1.11.0/gcx_1.11.0_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/880710672"
+checksum = "sha256:b6761ca035fb030a9777f4e1f08a179dcdb360718da73f9ef5b65c12593b4578"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874565"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.windows-x64"]
-checksum = "sha256:7caf646be5438aee5a492620ada5157a144a2d467331a76178d4d93c7341b8fd"
-url = "https://github.com/grafana/gcx/releases/download/v1.11.0/gcx_1.11.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/880710868"
+checksum = "sha256:c6453b306d2a00cdd6a3445a838e979f20e79af53b6df7ab1693a57340aa2c11"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874812"
 provenance = "cosign"
 
 [[tools."aqua:grafana/oats"]]
