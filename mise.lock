@@ -441,51 +441,51 @@ url = "https://github.com/google/google-java-format/releases/download/v1.37.0/go
 url_api = "https://api.github.com/repos/google/google-java-format/releases/assets/603148681"
 
 [[tools.hugo]]
-version = "0.172.4"
+version = "0.173.0"
 backend = "aqua:gohugoio/hugo"
 specifiers = ["latest"]
 
 [tools.hugo."platforms.linux-arm64"]
-checksum = "sha256:71d0878bd8bc87d4e7ea287286cba5d2d12bb54a81f58a630323fe425eb8c0a6"
+checksum = "sha256:c5359c4ede403213267ed8c833ef428c4d91c799be3d42aeea9a0953c27636a5"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585372"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367209"
 
 [tools.hugo."platforms.linux-arm64-musl"]
-checksum = "sha256:71d0878bd8bc87d4e7ea287286cba5d2d12bb54a81f58a630323fe425eb8c0a6"
+checksum = "sha256:c5359c4ede403213267ed8c833ef428c4d91c799be3d42aeea9a0953c27636a5"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585372"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367209"
 
 [tools.hugo."platforms.linux-x64"]
-checksum = "sha256:e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14"
+checksum = "sha256:9fbb26f0856f77526827852818a34afd336b7739cbb48a9780177741dd596f22"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585379"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367204"
 
 [tools.hugo."platforms.linux-x64-musl"]
-checksum = "sha256:e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14"
+checksum = "sha256:9fbb26f0856f77526827852818a34afd336b7739cbb48a9780177741dd596f22"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585379"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367204"
 
 [tools.hugo."platforms.macos-arm64"]
-checksum = "sha256:d32965a69a149b006b2ae404092cf992e02f37e00e7aa1b01f889dda4e90cd22"
+checksum = "sha256:8050f4a6eeb88ce20849ceefcf8888cfc490ea3cbef27531de43aa5d7f054539"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585625"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367737"
 
 [tools.hugo."platforms.macos-x64"]
-checksum = "sha256:d32965a69a149b006b2ae404092cf992e02f37e00e7aa1b01f889dda4e90cd22"
+checksum = "sha256:8050f4a6eeb88ce20849ceefcf8888cfc490ea3cbef27531de43aa5d7f054539"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585625"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367737"
 
 [tools.hugo."platforms.windows-x64"]
-checksum = "sha256:6f4c8a341bad6dde90ecd449d2e1af2a9e4f04ec5f1eb2e991b340d5052414fe"
+checksum = "sha256:4c5d4d2a1d86af4ab9a7797e975e9ef91e321108c75f2df3cba9d616065c5040"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-amd64.zip"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585721"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_windows-amd64.zip"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367768"
 
 [[tools.java]]
 version = "temurin-25.0.5+100000002.0.LTS"
