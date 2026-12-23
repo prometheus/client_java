@@ -15,6 +15,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 
 @SuppressWarnings("deprecation")
@@ -1352,5 +1354,117 @@ class PrometheusRegistryTest {
     // After unregistering the counter, the gauge should succeed
     registry.unregister(counter);
     assertThatCode(() -> registry.register(gauge)).doesNotThrowAnyException();
+  }
+
+  /** Fixed hash code, so that iteration order is predictable for hash-based sets as well. */
+  private static class FixedHashCollector implements Collector {
+    private final String name;
+    private final int hash;
+    private final Runnable onCollect;
+
+    FixedHashCollector(String name, int hash, Runnable onCollect) {
+      this.name = name;
+      this.hash = hash;
+      this.onCollect = onCollect;
+    }
+
+    @Override
+    public MetricSnapshot collect() {
+      onCollect.run();
+      return CounterSnapshot.builder().name(name).build();
+    }
+
+    @Override
+    public int hashCode() {
+      return hash;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      return this == o;
+    }
+  }
+
+  /** Fixed hash code, so that iteration order is predictable for hash-based sets as well. */
+  private static class FixedHashMultiCollector implements MultiCollector {
+    private final String name;
+    private final int hash;
+    private final Runnable onCollect;
+
+    FixedHashMultiCollector(String name, int hash, Runnable onCollect) {
+      this.name = name;
+      this.hash = hash;
+      this.onCollect = onCollect;
+    }
+
+    @Override
+    public MetricSnapshots collect() {
+      onCollect.run();
+      return new MetricSnapshots(CounterSnapshot.builder().name(name).build());
+    }
+
+    @Override
+    public int hashCode() {
+      return hash;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      return this == o;
+    }
+  }
+
+  @Test
+  void scrape_collectorReplacedDuringScrape_isNotVisitedInSameScrape() {
+    PrometheusRegistry registry = new PrometheusRegistry();
+    AtomicInteger replacementCollected = new AtomicInteger();
+    Collector replacement =
+        new FixedHashCollector("counter_a", 3, replacementCollected::incrementAndGet);
+    AtomicReference<Collector> original = new AtomicReference<>();
+    original.set(
+        new FixedHashCollector(
+            "counter_a",
+            1,
+            () -> {
+              registry.unregister(original.get());
+              registry.register(replacement);
+            }));
+    registry.register(original.get());
+    // ConcurrentHashMap iterators prefetch the next element, so a live view only reaches the
+    // replacement if another collector sits between it and the original.
+    registry.register(new FixedHashCollector("counter_b", 2, () -> {}));
+
+    assertThat(registry.scrape().size()).isEqualTo(2);
+    assertThat(replacementCollected).hasValue(0);
+
+    registry.scrape();
+    assertThat(replacementCollected).hasValue(1);
+  }
+
+  @Test
+  void scrape_multiCollectorReplacedDuringScrape_isNotVisitedInSameScrape() {
+    PrometheusRegistry registry = new PrometheusRegistry();
+    AtomicInteger replacementCollected = new AtomicInteger();
+    MultiCollector replacement =
+        new FixedHashMultiCollector("counter_a", 3, replacementCollected::incrementAndGet);
+    AtomicReference<MultiCollector> original = new AtomicReference<>();
+    original.set(
+        new FixedHashMultiCollector(
+            "counter_a",
+            1,
+            () -> {
+              registry.unregister(original.get());
+              registry.register(replacement);
+            }));
+    registry.register(original.get());
+    // ConcurrentHashMap iterators prefetch the next element, so a live view only reaches the
+    // replacement if another collector sits between it and the original.
+    registry.register(new FixedHashMultiCollector("counter_b", 2, () -> {}));
+
+    assertThat(registry.scrape().size()).isEqualTo(2);
+    assertThat(replacementCollected).hasValue(0);
+
+    registry.scrape();
+    assertThat(replacementCollected).hasValue(1);
   }
 }
