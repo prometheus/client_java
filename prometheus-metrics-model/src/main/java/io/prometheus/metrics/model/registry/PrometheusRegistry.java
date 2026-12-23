@@ -24,8 +24,8 @@ public class PrometheusRegistry {
 
   public static final PrometheusRegistry defaultRegistry = new PrometheusRegistry();
 
-  // CopyOnWriteArraySet so scrape() iterates a snapshot: a collector that is
-  // unregistered and replaced during a scrape is not visited twice (see #2758).
+  // Copy-on-write so that scrape() iterates a snapshot: if a collector is unregistered and replaced
+  // during a scrape, the original and its replacement are not both collected (see #2758).
   private final Set<Collector> collectors = new CopyOnWriteArraySet<>();
   private final Set<MultiCollector> multiCollectors = new CopyOnWriteArraySet<>();
   private final ConcurrentHashMap<String, RegistrationInfo> registered = new ConcurrentHashMap<>();
