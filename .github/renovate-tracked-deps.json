@@ -228,14 +228,6 @@
         "ubuntu"
       ]
     },
-    ".github/workflows/zizmor.yml": {
-      "github-actions": [
-        "actions/checkout",
-        "ghcr.io/zizmorcore/zizmor",
-        "ubuntu",
-        "zizmorcore/zizmor-action"
-      ]
-    },
     ".mvn/wrapper/maven-wrapper.properties": {
       "maven-wrapper": [
         "maven"
@@ -392,10 +384,6 @@
     },
     "prometheus/promci/approve_workflows": {
       "packageName": "prometheus/promci",
-      "refKind": "version-tag"
-    },
-    "zizmorcore/zizmor-action": {
-      "packageName": "zizmorcore/zizmor-action",
       "refKind": "version-tag"
     }
   }
