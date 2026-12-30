@@ -1,5 +1,5 @@
 baseURL = "http://localhost"
-languageCode = 'en-us'
+locale = 'en-us'
 title = "client_java"
 theme = "hugo-geekdoc"
 

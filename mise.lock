@@ -97,50 +97,50 @@ url_api = "https://api.github.com/repos/grafana/flint/releases/assets/685577805"
 provenance = "github-attestations"
 
 [[tools."aqua:grafana/gcx"]]
-version = "v1.10.0"
+version = "v1.12.0"
 backend = "aqua:grafana/gcx"
 specifiers = ["latest"]
 
 [tools."aqua:grafana/gcx"."platforms.linux-arm64"]
-checksum = "sha256:7c17100897bfea9996305f71a5bcf50eace6a7b9fb3ef900b102dc4defb1e7f3"
-url = "https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/845205112"
+checksum = "sha256:a405c1c1d5a0fdd98b3bca1102a72970636c7fbacab32e48e9a517b571dc2dcb"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874753"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.linux-arm64-musl"]
-checksum = "sha256:7c17100897bfea9996305f71a5bcf50eace6a7b9fb3ef900b102dc4defb1e7f3"
-url = "https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/845205112"
+checksum = "sha256:a405c1c1d5a0fdd98b3bca1102a72970636c7fbacab32e48e9a517b571dc2dcb"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874753"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.linux-x64"]
-checksum = "sha256:6d2732e6577a12b24bddb4509365dd67039a2a767e5c5e50eb4e915e4ad193da"
-url = "https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/845204944"
+checksum = "sha256:dd994919ddfb39d784ff24dcda21c003e94760a70576992e7574a47582eb340c"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874566"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.linux-x64-musl"]
-checksum = "sha256:6d2732e6577a12b24bddb4509365dd67039a2a767e5c5e50eb4e915e4ad193da"
-url = "https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/845204944"
+checksum = "sha256:dd994919ddfb39d784ff24dcda21c003e94760a70576992e7574a47582eb340c"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874566"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.macos-arm64"]
-checksum = "sha256:79e3d324ab862c7c18b32af141216cabce052c051b59d3b383b4c5dea1048e2b"
-url = "https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/845205135"
+checksum = "sha256:abaa22dde8fb95a0950cf8a4c74f1b58ee7e5d00c5c91c8fcabe866b65a029a5"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874564"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.macos-x64"]
-checksum = "sha256:32991b92b806174caab9684854ffc9c191ddd0bda54443e418d2433c016bf06d"
-url = "https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/845204947"
+checksum = "sha256:b6761ca035fb030a9777f4e1f08a179dcdb360718da73f9ef5b65c12593b4578"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874565"
 provenance = "cosign"
 
 [tools."aqua:grafana/gcx"."platforms.windows-x64"]
-checksum = "sha256:470df734cda6b630807c7bbc55cd40bd0c2ef9a361d1d8314b900966d90ec123"
-url = "https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/845204945"
+checksum = "sha256:c6453b306d2a00cdd6a3445a838e979f20e79af53b6df7ab1693a57340aa2c11"
+url = "https://github.com/grafana/gcx/releases/download/v1.12.0/gcx_1.12.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/grafana/gcx/releases/assets/895874812"
 provenance = "cosign"
 
 [[tools."aqua:grafana/oats"]]
@@ -441,51 +441,51 @@ url = "https://github.com/google/google-java-format/releases/download/v1.37.0/go
 url_api = "https://api.github.com/repos/google/google-java-format/releases/assets/603148681"
 
 [[tools.hugo]]
-version = "0.170.1"
+version = "0.173.2"
 backend = "aqua:gohugoio/hugo"
 specifiers = ["latest"]
 
 [tools.hugo."platforms.linux-arm64"]
-checksum = "sha256:6f57f13bc47c000c0d36c7f5a446d6c06f7956d8e102cc2a13735e0c0225b2d2"
+checksum = "sha256:403364b52817f753c4e14915b3f847e6ec4ece5c8628b21b8801c0cf1f7c7048"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/759871399"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897883"
 
 [tools.hugo."platforms.linux-arm64-musl"]
-checksum = "sha256:6f57f13bc47c000c0d36c7f5a446d6c06f7956d8e102cc2a13735e0c0225b2d2"
+checksum = "sha256:403364b52817f753c4e14915b3f847e6ec4ece5c8628b21b8801c0cf1f7c7048"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/759871399"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897883"
 
 [tools.hugo."platforms.linux-x64"]
-checksum = "sha256:841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8"
+checksum = "sha256:39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/759871396"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897878"
 
 [tools.hugo."platforms.linux-x64-musl"]
-checksum = "sha256:841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8"
+checksum = "sha256:39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/759871396"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897878"
 
 [tools.hugo."platforms.macos-arm64"]
-checksum = "sha256:f7672f5e47f13c488ecd9ae96450ed9d2044629d60fe23570312e896c1918d73"
+checksum = "sha256:c822d34d40f5bb0c81e47aff7d720d12824a4df3245689312f50be4eb135103a"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/759871553"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952898422"
 
 [tools.hugo."platforms.macos-x64"]
-checksum = "sha256:f7672f5e47f13c488ecd9ae96450ed9d2044629d60fe23570312e896c1918d73"
+checksum = "sha256:c822d34d40f5bb0c81e47aff7d720d12824a4df3245689312f50be4eb135103a"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/759871553"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952898422"
 
 [tools.hugo."platforms.windows-x64"]
-checksum = "sha256:e4a8bec642b5d18f451452fafb318bbb6b7f09e5208f3dca76a204c888c9e072"
+checksum = "sha256:21358ce6fb3f55c34d029aab1be4b25026438f5bf370a6edff2f1f7ee7165052"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_windows-amd64.zip"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/759871573"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-amd64.zip"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952898992"
 
 [[tools.java]]
 version = "temurin-25.0.5+100000002.0.LTS"
