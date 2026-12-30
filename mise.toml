@@ -36,12 +36,12 @@ trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"]
 [env]
 FLINT_CONFIG_DIR = ".github/config"
 # renovate: datasource=github-releases depName=grafana/docker-otel-lgtm
-LGTM_VERSION = "0.43.0"
+LGTM_VERSION = "0.44.0"
 # Latest JMX Exporter release; used as the default ref for the compatibility job.
 # renovate: datasource=github-tags depName=prometheus/jmx_exporter versioning=semver-coerced
 DEFAULT_JMX_EXPORTER_VERSION = "1.7.0"
 # renovate: datasource=github-tags depName=micrometer-metrics/micrometer versioning=semver-coerced
-DEFAULT_MICROMETER_VERSION = "v1.18.0"
+DEFAULT_MICROMETER_VERSION = "v1.18.1"
 
 [tasks.ci]
 description = "CI Build"
@@ -119,11 +119,11 @@ BASELINE_OVERRIDE="${API_DIFF_BASELINE_VERSION:+-Dapi.diff.baseline.version=${AP
 description = "Run all lints"
 depends = ["lint:bom"]
 raw_args = true
-run = "flint run"
+run = ".mise/lib/flint.sh run"
 
 [tasks."lint:fix"]
 description = "Auto-fix lint issues"
-run = "flint run --fix"
+run = ".mise/lib/flint.sh run --fix"
 
 [tasks.acceptance-test]
 description = "Run OATs acceptance tests"

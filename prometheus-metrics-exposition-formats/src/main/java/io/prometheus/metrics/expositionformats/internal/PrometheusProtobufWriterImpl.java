@@ -178,6 +178,12 @@ public class PrometheusProtobufWriterImpl implements ExpositionFormatWriter {
       histogramBuilder.setZeroThreshold(data.getNativeZeroThreshold());
       addBuckets(histogramBuilder, data.getNativeBucketsForPositiveValues(), +1);
       addBuckets(histogramBuilder, data.getNativeBucketsForNegativeValues(), -1);
+      for (Exemplar exemplar : data.getExemplars()) {
+        // Native histogram exemplars must have a timestamp.
+        if (exemplar.hasTimestamp()) {
+          histogramBuilder.addExemplars(convert(exemplar, scheme));
+        }
+      }
 
       if (!data.hasClassicHistogramData()) { // native only
         // Add a single +Inf bucket for the exemplar.
