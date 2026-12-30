@@ -31,6 +31,7 @@ metric {
     value: 27.0
   }
 }
+unit: "celsius"
 name: "uptime_seconds_total"
 help: "total number of seconds since this application was started"
 type: COUNTER
@@ -43,4 +44,4 @@ metric {
     }
   }
 }
-
+unit: "seconds"
