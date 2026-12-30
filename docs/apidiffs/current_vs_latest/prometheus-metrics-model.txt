@@ -1,2 +1,6 @@
 Comparing source compatibility of prometheus-metrics-model-1.10.1-SNAPSHOT.jar against prometheus-metrics-model-1.10.0.jar
-No changes.
+***  MODIFIED CLASS: PUBLIC io.prometheus.metrics.model.snapshots.PrometheusNaming  (not serializable)
+	===  CLASS FILE FORMAT VERSION: 52.0 <- 52.0
+	+++  NEW METHOD: PUBLIC(+) STATIC(+) java.lang.String escapeLabelName(java.lang.String, io.prometheus.metrics.config.EscapingScheme)
+	+++  NEW METHOD: PUBLIC(+) STATIC(+) boolean labelNeedsEscaping(java.lang.String, io.prometheus.metrics.config.EscapingScheme)
+	+++  NEW METHOD: PUBLIC(+) STATIC(+) java.lang.String prometheusLabelName(java.lang.String)
