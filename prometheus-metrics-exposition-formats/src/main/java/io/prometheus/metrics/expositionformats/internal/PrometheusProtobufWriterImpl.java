@@ -121,10 +121,11 @@ public class PrometheusProtobufWriterImpl implements ExpositionFormatWriter {
       setMetadataUnlessEmpty(
           builder, snapshot.getMetadata(), "_info", Metrics.MetricType.GAUGE, scheme);
     } else if (snapshot instanceof StateSetSnapshot) {
+      String stateLabelName = SnapshotEscaper.getMetadataName(snapshot.getMetadata(), scheme);
       for (StateSetSnapshot.StateSetDataPointSnapshot data :
           ((StateSetSnapshot) snapshot).getDataPoints()) {
         for (int i = 0; i < data.size(); i++) {
-          builder.addMetric(convert(data, snapshot.getMetadata().getPrometheusName(), i, scheme));
+          builder.addMetric(convert(data, stateLabelName, i, scheme));
         }
       }
       setMetadataUnlessEmpty(

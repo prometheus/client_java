@@ -201,15 +201,7 @@ public class TextFormatUtil {
     if (!metricInsideBraces) {
       writer.write('{');
     }
-    for (int i = 0; i < labels.size(); i++) {
-      if (i > 0 || metricInsideBraces) {
-        writer.write(",");
-      }
-      writeName(writer, SnapshotEscaper.getSnapshotLabelName(labels, i, scheme), NameType.Label);
-      writer.write("=\"");
-      writeEscapedString(writer, labels.getValue(i));
-      writer.write("\"");
-    }
+    writeLabelPairs(writer, labels, metricInsideBraces, scheme);
     if (additionalLabelName != null) {
       if (!labels.isEmpty() || metricInsideBraces) {
         writer.write(",");
@@ -220,6 +212,46 @@ public class TextFormatUtil {
       writer.write("\"");
     }
     writer.write('}');
+  }
+
+  private static void writeLabelPairs(
+      Writer writer, Labels labels, boolean metricInsideBraces, EscapingScheme scheme)
+      throws IOException {
+    for (int i = 0; i < labels.size(); i++) {
+      if (i > 0 || metricInsideBraces) {
+        writer.write(",");
+      }
+      writeName(writer, SnapshotEscaper.getSnapshotLabelName(labels, i, scheme), NameType.Label);
+      writer.write("=\"");
+      writeEscapedString(writer, labels.getValue(i));
+      writer.write("\"");
+    }
+  }
+
+  static void writeStateSetNameAndLabels(
+      Writer writer,
+      String name,
+      Labels labels,
+      String stateName,
+      EscapingScheme scheme,
+      boolean nameValidLegacyMetric,
+      boolean nameValidLegacyLabel)
+      throws IOException {
+    if (!nameValidLegacyMetric) {
+      writer.write('{');
+      writeName(writer, name, NameType.Metric, false);
+    } else {
+      writer.write(name);
+      writer.write('{');
+    }
+    writeLabelPairs(writer, labels, !nameValidLegacyMetric, scheme);
+    if (!nameValidLegacyMetric || !labels.isEmpty()) {
+      writer.write(',');
+    }
+    writeName(writer, name, NameType.Label, nameValidLegacyLabel);
+    writer.write("=\"");
+    writeEscapedString(writer, stateName);
+    writer.write("\"} ");
   }
 
   static void writeName(Writer writer, String name, NameType nameType) throws IOException {

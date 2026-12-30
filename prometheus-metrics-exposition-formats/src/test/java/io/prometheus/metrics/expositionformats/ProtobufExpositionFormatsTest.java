@@ -8,9 +8,11 @@ import io.prometheus.metrics.expositionformats.generated.Metrics;
 import io.prometheus.metrics.expositionformats.internal.PrometheusProtobufWriterImpl;
 import io.prometheus.metrics.expositionformats.internal.ProtobufUtil;
 import io.prometheus.metrics.model.snapshots.HistogramSnapshot;
+import io.prometheus.metrics.model.snapshots.Labels;
 import io.prometheus.metrics.model.snapshots.MetricSnapshot;
 import io.prometheus.metrics.model.snapshots.MetricSnapshots;
 import io.prometheus.metrics.model.snapshots.NativeHistogramBuckets;
+import io.prometheus.metrics.model.snapshots.StateSetSnapshot;
 import org.junit.jupiter.api.Test;
 
 @SuppressWarnings("NonCanonicalType")
@@ -49,5 +51,38 @@ class ProtobufExpositionFormatsTest extends ExpositionFormatsTest {
     assertThat(
             writer.toDebugString(MetricSnapshots.of(histogram), EscapingScheme.UNDERSCORE_ESCAPING))
         .isEqualTo(TextFormat.printer().printToString(protobufData));
+  }
+
+  @Test
+  void testStateSetUtf8LabelNameMatchesMetricFamilyName() {
+    StateSetSnapshot stateSet =
+        StateSetSnapshot.builder()
+            .name("my.application.state")
+            .help("My application state")
+            .dataPoint(
+                StateSetSnapshot.StateSetDataPointSnapshot.builder()
+                    .labels(Labels.of("data.center", "us east"))
+                    .state("feature.enabled", true)
+                    .state("is.alpha.version", false)
+                    .build())
+            .build();
+
+    PrometheusProtobufWriterImpl writer = new PrometheusProtobufWriterImpl();
+    Metrics.MetricFamily protobufData = writer.convert(stateSet, EscapingScheme.ALLOW_UTF8);
+
+    assertThat(ProtobufUtil.shortDebugString(protobufData))
+        .isEqualTo(
+            "name: \"my.application.state\" "
+                + "help: \"My application state\" "
+                + "type: GAUGE "
+                + "metric { "
+                + "label { name: \"data.center\" value: \"us east\" } "
+                + "label { name: \"my.application.state\" value: \"feature.enabled\" } "
+                + "gauge { value: 1.0 } "
+                + "} metric { "
+                + "label { name: \"data.center\" value: \"us east\" } "
+                + "label { name: \"my.application.state\" value: \"is.alpha.version\" } "
+                + "gauge { value: 0.0 } "
+                + "}");
   }
 }
