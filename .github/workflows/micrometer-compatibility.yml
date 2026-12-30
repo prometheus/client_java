@@ -25,7 +25,7 @@ jobs:
             # Follow-up: https://github.com/prometheus/client_java/issues/2182
             repository: micrometer-metrics/micrometer
             # renovate: datasource=git-refs depName=micrometer-metrics/micrometer packageName=https://github.com/micrometer-metrics/micrometer currentValue=main
-            ref: f04d05037072b367736105ef74372ff048bf0bb6
+            ref: 5b4a46a14fc6d51746efd85e7f58c1e6929223cd
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
