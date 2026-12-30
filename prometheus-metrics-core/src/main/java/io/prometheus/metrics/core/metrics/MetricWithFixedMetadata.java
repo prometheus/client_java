@@ -114,10 +114,10 @@ public abstract class MetricWithFixedMetadata extends Metric {
   private Set<String> getPrometheusLabels() {
     Set<String> names = new HashSet<>();
     for (String labelName : labelNames) {
-      names.add(PrometheusNaming.prometheusName(labelName));
+      names.add(PrometheusNaming.prometheusLabelName(labelName));
     }
     for (Label label : constLabels) {
-      names.add(PrometheusNaming.prometheusName(label.getName()));
+      names.add(PrometheusNaming.prometheusLabelName(label.getName()));
     }
     return names;
   }

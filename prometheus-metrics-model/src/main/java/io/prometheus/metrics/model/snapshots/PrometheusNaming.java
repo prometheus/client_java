@@ -168,6 +168,18 @@ public class PrometheusNaming {
   }
 
   /**
+   * Like {@link #prometheusName(String)}, but for label names. Colons are valid in metric names but
+   * not in label names, so they are replaced by underscores as well.
+   *
+   * @param name must be a valid label name, i.e. {@link #isValidLabelName(String)
+   *     isValidLabelName(name)} must be true.
+   * @return the name with dots, colons and other unsupported characters replaced by underscores.
+   */
+  public static String prometheusLabelName(String name) {
+    return escapeLabelName(name, EscapingScheme.UNDERSCORE_ESCAPING);
+  }
+
+  /**
    * Convert an arbitrary string to a valid metric name.
    *
    * <p>Reserved metric name suffixes ({@code _total}, {@code _created}, {@code _bucket}, {@code
@@ -327,7 +339,21 @@ public class PrometheusNaming {
    * which by definition is a noop). This method does not do any validation of the name.
    */
   public static String escapeName(String name, EscapingScheme scheme) {
-    if (name.isEmpty() || !needsEscaping(name, scheme)) {
+    return escape(name, scheme, false);
+  }
+
+  /**
+   * Same as {@link #escapeName(String, EscapingScheme)}, but for label names. Unlike metric names,
+   * label names must not contain colons, so a colon is escaped like any other unsupported
+   * character.
+   */
+  public static String escapeLabelName(String name, EscapingScheme scheme) {
+    return escape(name, scheme, true);
+  }
+
+  private static String escape(String name, EscapingScheme scheme, boolean isLabel) {
+    if (name.isEmpty()
+        || !(isLabel ? labelNeedsEscaping(name, scheme) : needsEscaping(name, scheme))) {
       return name;
     }
 
@@ -338,7 +364,7 @@ public class PrometheusNaming {
       case UNDERSCORE_ESCAPING:
         for (int i = 0; i < name.length(); ) {
           int c = name.codePointAt(i);
-          if (isValidLegacyChar(c, i)) {
+          if (isValidLegacyChar(c, i, isLabel)) {
             escaped.appendCodePoint(c);
           } else {
             escaped.append('_');
@@ -354,7 +380,7 @@ public class PrometheusNaming {
             escaped.append("__");
           } else if (c == '.') {
             escaped.append("_dot_");
-          } else if (isValidLegacyChar(c, i)) {
+          } else if (isValidLegacyChar(c, i, isLabel)) {
             escaped.appendCodePoint(c);
           } else {
             escaped.append("__");
@@ -368,7 +394,7 @@ public class PrometheusNaming {
           int c = name.codePointAt(i);
           if (c == '_') {
             escaped.append("__");
-          } else if (isValidLegacyChar(c, i)) {
+          } else if (isValidLegacyChar(c, i, isLabel)) {
             escaped.appendCodePoint(c);
           } else if (!isValidUtf8Char(c)) {
             escaped.append("_FFFD_");
@@ -390,11 +416,24 @@ public class PrometheusNaming {
         || (scheme == EscapingScheme.DOTS_ESCAPING && (name.contains(".") || name.contains("_")));
   }
 
+  /**
+   * Like {@link #needsEscaping(String, EscapingScheme)}, but for label names, which must not
+   * contain colons.
+   */
+  public static boolean labelNeedsEscaping(String name, EscapingScheme scheme) {
+    return !isValidLegacyLabelName(name)
+        || (scheme == EscapingScheme.DOTS_ESCAPING && (name.contains(".") || name.contains("_")));
+  }
+
   static boolean isValidLegacyChar(int c, int i) {
+    return isValidLegacyChar(c, i, false);
+  }
+
+  private static boolean isValidLegacyChar(int c, int i, boolean isLabel) {
     return (c >= 'a' && c <= 'z')
         || (c >= 'A' && c <= 'Z')
         || c == '_'
-        || c == ':'
+        || (c == ':' && !isLabel)
         || (c >= '0' && c <= '9' && i > 0);
   }
 

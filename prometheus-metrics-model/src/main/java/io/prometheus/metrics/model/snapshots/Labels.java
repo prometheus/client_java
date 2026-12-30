@@ -1,7 +1,7 @@
 package io.prometheus.metrics.model.snapshots;
 
 import static io.prometheus.metrics.model.snapshots.PrometheusNaming.isValidLabelName;
-import static io.prometheus.metrics.model.snapshots.PrometheusNaming.prometheusName;
+import static io.prometheus.metrics.model.snapshots.PrometheusNaming.prometheusLabelName;
 
 import io.prometheus.metrics.annotations.StableApi;
 import java.util.ArrayList;
@@ -126,7 +126,7 @@ public final class Labels implements Comparable<Labels>, Iterable<Label> {
         if (sameObject(prometheusNames, names)) {
           prometheusNames = Arrays.copyOf(names, names.length);
         }
-        prometheusNames[i] = PrometheusNaming.prometheusName(name);
+        prometheusNames[i] = PrometheusNaming.prometheusLabelName(name);
       }
     }
     return prometheusNames;
@@ -152,7 +152,7 @@ public final class Labels implements Comparable<Labels>, Iterable<Label> {
    */
   @Nullable
   public String get(String labelName) {
-    labelName = prometheusName(labelName);
+    labelName = prometheusLabelName(labelName);
     for (int i = 0; i < prometheusNames.length; i++) {
       if (prometheusNames[i].equals(labelName)) {
         return values[i];

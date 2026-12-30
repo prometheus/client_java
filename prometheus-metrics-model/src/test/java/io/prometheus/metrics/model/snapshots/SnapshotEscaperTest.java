@@ -49,6 +49,19 @@ class SnapshotEscaperTest {
   }
 
   @Test
+  void testEscapeMetricSnapshotLabelNameWithColon() {
+    testEscapeMetricSnapshot(
+        "my:metric",
+        "app:instance",
+        "labelvalue",
+        "my:metric",
+        "U__app_3a_instance",
+        "labelvalue",
+        EscapingScheme.VALUE_ENCODING_ESCAPING,
+        CounterSnapshot.class);
+  }
+
+  @Test
   void testEscapeMetricSnapshotCounterEscapingNeeded() {
     testEscapeMetricSnapshot(
         "my.metric",
@@ -216,5 +229,14 @@ class SnapshotEscaperTest {
     assertThat(getSnapshotLabelName(labels, 0, EscapingScheme.ALLOW_UTF8)).isEqualTo("test.");
     assertThat(getSnapshotLabelName(labels, 0, EscapingScheme.UNDERSCORE_ESCAPING))
         .isEqualTo("test_");
+  }
+
+  @Test
+  void snapshotLabelNameWithColon() {
+    Labels labels = Labels.builder().label("app:instance", "value").build();
+    assertThat(getSnapshotLabelName(labels, 0, EscapingScheme.ALLOW_UTF8))
+        .isEqualTo("app:instance");
+    assertThat(getSnapshotLabelName(labels, 0, EscapingScheme.UNDERSCORE_ESCAPING))
+        .isEqualTo("app_instance");
   }
 }
