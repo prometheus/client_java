@@ -44,6 +44,18 @@ the benchmarks before merging the release PR:
 mise run update-benchmarks
 ```
 
+## Nightly Snapshots
+
+The `nightly-snapshots.yml` workflow publishes the current `main` SNAPSHOT
+artifacts to Maven Central every day at 03:00 UTC. It can also be triggered
+manually from the Actions tab. If the version on `main` is not a `-SNAPSHOT`,
+the workflow exits without publishing.
+
+Snapshots are available from the
+[Central Portal snapshots repository](https://central.sonatype.com/repository/maven-snapshots/).
+Artifact coordinates match regular releases, using the SNAPSHOT version from
+`pom.xml`.
+
 ## Retrying a Failed Maven Central Deployment
 
 A GitHub release and a Maven Central publication are separate operations.
@@ -80,10 +92,14 @@ The release workflow verifies the token before deploy. If it fails:
 
 1. Sign in at <https://central.sonatype.com> and open
    View Account -> Generate User Token.
+
 2. Copy the `username` and `password` values from the snippet.
+
 3. Update the secrets:
+
    - <https://github.com/prometheus/client_java/settings/secrets/actions/SONATYPE_MAVEN_REPOSITORY_USERNAME>
    - <https://github.com/prometheus/client_java/settings/secrets/actions/SONATYPE_MAVEN_REPOSITORY_PASSWORD>
+
 4. Verify locally:
 
    ```shell
