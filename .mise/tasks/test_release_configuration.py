@@ -3,6 +3,7 @@
 import re
 import shlex
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,6 +24,23 @@ class ReleaseConfigurationTest(unittest.TestCase):
         expected = {"release", "!default", "!examples-and-integration-tests"}
         self.assertEqual(profiles(build), expected)
         self.assertEqual(profiles(deploy), profiles(build))
+
+    def test_nightly_snapshots_use_the_release_reactor(self):
+        nightly = (ROOT / ".github/workflows/nightly-snapshots.yml").read_text()
+        expected = {"release", "!default", "!examples-and-integration-tests"}
+        self.assertEqual(profiles(nightly), expected)
+
+    def test_snapshots_publish_to_central_portal(self):
+        pom = ET.parse(ROOT / "prometheus-metrics-parent/pom.xml")
+        namespace = {"m": "http://maven.apache.org/POM/4.0.0"}
+        snapshot_repository = pom.find(
+            "m:distributionManagement/m:snapshotRepository", namespace
+        )
+        self.assertIsNotNone(snapshot_repository)
+        self.assertEqual(
+            snapshot_repository.findtext("m:url", namespaces=namespace),
+            "https://central.sonatype.com/repository/maven-snapshots/",
+        )
 
     def test_regression_detects_the_failed_release_configuration(self):
         build = (ROOT / ".mise/tasks/build-release.sh").read_text()

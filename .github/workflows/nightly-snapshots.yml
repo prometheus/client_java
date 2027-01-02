@@ -1,0 +1,133 @@
+---
+name: Nightly Snapshots
+
+on:
+  schedule:
+    # Run at 3 AM UTC every day
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: nightly-snapshots
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    if: github.repository == 'prometheus/client_java'
+    runs-on: ubuntu-26.04
+    env:
+      # Artifact publishing pairs a focused tool allowlist with cache: false.
+      MISE_ENABLE_TOOLS: java
+    permissions:
+      contents: read # checkout only
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          version: v2026.12.2
+          sha256: dac16fb5eb713f043378f016d1c0b62119e19023e6a469e56504f0f10cb1bab5
+          cache: false
+
+      - name: Cache local Maven repository
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Check for SNAPSHOT version
+        id: snapshot
+        run: |
+          version=$(./mvnw -q -DforceStdout help:evaluate -Dexpression=project.version | tail -n 1)
+          echo "Project version: ${version}"
+          if [[ "${version}" != *-SNAPSHOT ]]; then
+            echo "::notice::Skipping nightly snapshot because ${version} is not a SNAPSHOT version."
+            echo "is_snapshot=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          echo "is_snapshot=true" >> "${GITHUB_OUTPUT}"
+
+      - name: Verify publishing secrets
+        if: steps.snapshot.outputs.is_snapshot == 'true'
+        env:
+          MAVEN_USERNAME: ${{ secrets.SONATYPE_MAVEN_REPOSITORY_USERNAME }}
+          MAVEN_CENTRAL_TOKEN: ${{ secrets.SONATYPE_MAVEN_REPOSITORY_PASSWORD }}
+          GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
+          GPG_SIGNING_PASSPHRASE: ${{ secrets.GPG_SIGNING_PASSPHRASE }}
+        run: |
+          fail() {
+            echo "::error::$1"
+            echo "::error::Fix: see '$2' in RELEASING.md"
+            exit 1
+          }
+
+          # Sonatype token
+          response=$(curl -s -u "${MAVEN_USERNAME}:${MAVEN_CENTRAL_TOKEN}" \
+            "https://central.sonatype.com/api/v1/publisher/status?id=test")
+          echo "Sonatype response: ${response}"
+          if grep -q "Invalid token" <<< "${response}"; then
+            fail "Sonatype Central token is invalid." \
+              "If the Sonatype Central Token is Invalid"
+          fi
+
+          # GPG key import
+          import_output=$(printf '%s\n' "${GPG_SIGNING_KEY}" | gpg --batch --import 2>&1 || true)
+          printf '%s\n' "${import_output}" | tee /tmp/gpg-import.log
+          if ! grep -q "secret key imported\|secret keys read" /tmp/gpg-import.log; then
+            fail "GPG_SIGNING_KEY did not import a secret key." \
+              "If the GPG Key Expired"
+          fi
+
+          # GPG passphrase
+          key_id=$(gpg --list-secret-keys --with-colons | \
+            awk -F: '/^sec:/ { print $5; exit }')
+          if [ -z "${key_id}" ]; then
+            fail "No secret key available after import." \
+              "If the GPG Key Expired"
+          fi
+          if ! echo "test" | gpg --batch --pinentry-mode loopback \
+              --passphrase "${GPG_SIGNING_PASSPHRASE}" \
+              -u "${key_id}" --clearsign >/dev/null 2>/tmp/gpg-sign.log; then
+            cat /tmp/gpg-sign.log
+            fail "GPG_SIGNING_PASSPHRASE does not match GPG_SIGNING_KEY." \
+              "If the GPG Key Expired"
+          fi
+
+      - name: Build snapshot version
+        if: steps.snapshot.outputs.is_snapshot == 'true'
+        run: mise run build-release
+
+      - name: Set up Apache Maven Central
+        if: steps.snapshot.outputs.is_snapshot == 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: "temurin"
+          java-version: "25.0.5+100000002.0.LTS"
+          server-id: ossrh
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_CENTRAL_TOKEN
+          gpg-private-key: ${{ secrets.GPG_SIGNING_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+      - name: Publish nightly snapshot
+        if: steps.snapshot.outputs.is_snapshot == 'true'
+        run: >-
+          ./mvnw -B deploy -P 'release,!default,!examples-and-integration-tests'
+          -Dmaven.test.skip=true
+        env:
+          MAVEN_USERNAME: ${{ secrets.SONATYPE_MAVEN_REPOSITORY_USERNAME }}
+          MAVEN_CENTRAL_TOKEN: ${{ secrets.SONATYPE_MAVEN_REPOSITORY_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SIGNING_PASSPHRASE }}
